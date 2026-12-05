@@ -2,11 +2,11 @@
     min-width: 100% !important;
 }
 
-.table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+.table-repeater-column.has-hidden-label .fi-fo-field .fi-fo-field-label {
     @apply sr-only text-sm !mb-2 block;
 }
 
-.table-repeater-column.has-hidden-label .fi-fo-field-wrp:has(.fi-checkbox-input) > label.fi-fo-checkbox-list-option-label {
+.table-repeater-column.has-hidden-label .fi-fo-field:has(.fi-checkbox-input) > label.fi-fo-checkbox-list-option-label {
     @apply not-sr-only;
 }
 
@@ -18,13 +18,13 @@
                 @apply ring-0 bg-transparent shadow-none;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
-            .fi-fo-field-wrp:has(.fi-checkbox-input),
-            .fi-fo-field-wrp:has(.fi-fo-radio) {
+            .fi-fo-field:has(.fi-fo-checkbox-list),
+            .fi-fo-field:has(.fi-checkbox-input),
+            .fi-fo-field:has(.fi-fo-radio) {
                 @apply py-2 px-3;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+            .fi-fo-field:has(.fi-fo-toggle) {
                 @apply inline-block mt-1;
             }
         }
@@ -47,13 +47,13 @@
                 @apply ring-0 bg-transparent shadow-none;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
-            .fi-fo-field-wrp:has(.fi-checkbox-input),
-            .fi-fo-field-wrp:has(.fi-fo-radio) {
+            .fi-fo-field:has(.fi-fo-checkbox-list),
+            .fi-fo-field:has(.fi-checkbox-input),
+            .fi-fo-field:has(.fi-fo-radio) {
                 @apply py-2 px-3;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+            .fi-fo-field:has(.fi-fo-toggle) {
                 @apply inline-block mt-1;
             }
         }
@@ -76,13 +76,13 @@
                 @apply ring-0 bg-transparent shadow-none;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
-            .fi-fo-field-wrp:has(.fi-checkbox-input),
-            .fi-fo-field-wrp:has(.fi-fo-radio) {
+            .fi-fo-field:has(.fi-fo-checkbox-list),
+            .fi-fo-field:has(.fi-checkbox-input),
+            .fi-fo-field:has(.fi-fo-radio) {
                 @apply py-2 px-3;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+            .fi-fo-field:has(.fi-fo-toggle) {
                 @apply inline-block mt-1;
             }
         }
@@ -105,13 +105,13 @@
                 @apply ring-0 bg-transparent shadow-none;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
-            .fi-fo-field-wrp:has(.fi-checkbox-input),
-            .fi-fo-field-wrp:has(.fi-fo-radio) {
+            .fi-fo-field:has(.fi-fo-checkbox-list),
+            .fi-fo-field:has(.fi-checkbox-input),
+            .fi-fo-field:has(.fi-fo-radio) {
                 @apply py-2 px-3;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+            .fi-fo-field:has(.fi-fo-toggle) {
                 @apply inline-block mt-1;
             }
         }
@@ -134,13 +134,13 @@
                 @apply ring-0 bg-transparent shadow-none;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
-            .fi-fo-field-wrp:has(.fi-checkbox-input),
-            .fi-fo-field-wrp:has(.fi-fo-radio) {
+            .fi-fo-field:has(.fi-fo-checkbox-list),
+            .fi-fo-field:has(.fi-checkbox-input),
+            .fi-fo-field:has(.fi-fo-radio) {
                 @apply py-2 px-3;
             }
 
-            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+            .fi-fo-field:has(.fi-fo-toggle) {
                 @apply inline-block mt-1;
             }
         }
@@ -169,7 +169,7 @@
 
         tr td:last-of-type ul { @apply px-0; }
 
-        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+        .table-repeater-column.has-hidden-label .fi-fo-field .fi-fo-field-label {
             @apply not-sr-only;
         }
     }
@@ -189,7 +189,7 @@
 
         tr td:last-of-type ul { @apply px-0; }
 
-        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+        .table-repeater-column.has-hidden-label .fi-fo-field .fi-fo-field-label {
             @apply not-sr-only;
         }
     }
@@ -209,7 +209,7 @@
 
         tr td:last-of-type ul { @apply px-0; }
 
-        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+        .table-repeater-column.has-hidden-label .fi-fo-field .fi-fo-field-label {
             @apply not-sr-only;
         }
     }
@@ -229,7 +229,7 @@
 
         tr td:last-of-type ul { @apply px-0; }
 
-        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+        .table-repeater-column.has-hidden-label .fi-fo-field .fi-fo-field-label {
             @apply not-sr-only;
         }
     }
@@ -249,7 +249,7 @@
 
         tr td:last-of-type ul { @apply px-0; }
 
-        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+        .table-repeater-column.has-hidden-label .fi-fo-field .fi-fo-field-label {
             @apply not-sr-only;
         }
     }

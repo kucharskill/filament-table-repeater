@@ -5,6 +5,7 @@ namespace Awcodes\TableRepeater\Components;
 use Closure;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Repeater;
+use Filament\Schemas\Schema;
 
 class TableRepeater extends Repeater
 {
@@ -16,6 +17,8 @@ class TableRepeater extends Repeater
 
     protected bool | Closure | null $showLabels = null;
 
+    protected string $view = 'table-repeater::components.table-repeater';
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -25,15 +28,15 @@ class TableRepeater extends Repeater
         ]);
     }
 
-    public function getChildComponents(): array
+    public function getDefaultChildComponents(): array | Schema
     {
-        $components = parent::getChildComponents();
+        $components = parent::getDefaultChildComponents();
 
         if ($this->shouldShowLabels()) {
             return $components;
         }
 
-        foreach ($components as $component) {
+        foreach ($components instanceof Schema ? $components->getComponents(withHidden: true) : $components as $component) {
             if (
                 method_exists($component, 'hiddenLabel') &&
                 ! $component instanceof Placeholder
@@ -57,8 +60,13 @@ class TableRepeater extends Repeater
         return $this->evaluate($this->showLabels) ?? false;
     }
 
-    public function getView(): string
+    public function getTableRepeaterAlpineAttributes(): array
     {
-        return 'table-repeater::components.table-repeater';
+        return $this->getAlpineAttributes($this->getItems());
+    }
+
+    public function getTableRepeaterReorderingDescription(): string
+    {
+        return $this->generateReorderingDescriptionHtml($this->getItems());
     }
 }

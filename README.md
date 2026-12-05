@@ -16,7 +16,8 @@
 You can install the package via composer:
 
 ```bash
-composer require awcodes/filament-table-repeater
+composer config repositories.filament-table-repeater vcs https://github.com/kucharskill/filament-table-repeater
+composer require awcodes/filament-table-repeater:dev-filament-4
 ```
 
 In an effort to align with Filament's theming methodology you will need to use a custom theme to use this plugin.

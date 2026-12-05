@@ -1,9 +1,9 @@
 @php
-    use Filament\Forms\Components\Actions\Action;
+    use Filament\Actions\Action;
     use Filament\Support\Enums\Alignment;
-    use Filament\Support\Enums\MaxWidth;
+    use Filament\Support\Enums\Width;
 
-    $containers = $getChildComponentContainers();
+    $containers = $getItems();
 
     $addAction = $getAction($getAddActionName());
     $cloneAction = $getAction($getCloneActionName());
@@ -24,8 +24,6 @@
     $hasContainers = count($containers) > 0;
     $emptyLabel = $getEmptyLabel();
     $streamlined = $isStreamlined();
-
-    $statePath = $getStatePath();
 
     foreach ($extraActions as $extraAction) {
         $visibleExtraActions = array_filter(
@@ -51,19 +49,19 @@
 
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     <div
-        x-data="{}"
-        {{ $attributes->merge($getExtraAttributes())->class([
+        {{ $attributes->merge($getExtraAttributes())->merge($getTableRepeaterAlpineAttributes(), escape: false)->class([
             'table-repeater-component space-y-6 relative',
             'streamlined' => $streamlined,
             match ($stackAt) {
-                'sm', MaxWidth::Small => 'break-point-sm',
-                'lg', MaxWidth::Large => 'break-point-lg',
-                'xl', MaxWidth::ExtraLarge => 'break-point-xl',
-                '2xl', MaxWidth::TwoExtraLarge => 'break-point-2xl',
+                'sm', Width::Small => 'break-point-sm',
+                'lg', Width::Large => 'break-point-lg',
+                'xl', Width::ExtraLarge => 'break-point-xl',
+                '2xl', Width::TwoExtraLarge => 'break-point-2xl',
                 default => 'break-point-md',
             }
         ]) }}
     >
+        <span wire:ignore x-ref="reorderStatus" class="fi-sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
         @if (count($containers) || $emptyLabel !== false)
             <div class="table-repeater-container rounded-xl relative ring-1 ring-gray-950/5 dark:ring-white/20">
                 <table class="w-full">
@@ -110,7 +108,9 @@
                     </thead>
                     <tbody
                         x-sortable
-                        wire:end.stop="{{ 'mountFormComponentAction(\'' . $statePath . '\', \'reorder\', { items: $event.target.sortable.toArray() })' }}"
+                        x-on:end.stop="reorder"
+                        x-ref="reorderItems"
+                        data-sortable-animation-duration="{{ $getReorderAnimationDuration() }}"
                         class="table-repeater-rows-wrapper divide-y divide-gray-950/5 dark:divide-white/20"
                     >
                     @if (count($containers))
@@ -122,7 +122,7 @@
                                 );
                             @endphp
                             <tr
-                                wire:key="{{ $this->getId() }}.{{ $row->getStatePath() }}.{{ $field::class }}.item"
+                                wire:key="{{ $row->getLivewireKey() }}.item"
                                 x-sortable-item="{{ $uuid }}"
                                 class="table-repeater-row"
                             >
@@ -144,16 +144,16 @@
                                             @class([
                                                 'table-repeater-column align-top',
                                                 'p-2' => ! $streamlined,
-                                                'has-hidden-label' => $cell->isLabelHidden(),
-                                                match($headers[$counter++]->getAlignment()) {
+                                                'has-hidden-label' => method_exists($cell, 'isLabelHidden') && $cell->isLabelHidden(),
+                                                match(($headers[$counter++] ?? null)?->getAlignment()) {
                                                   'center', Alignment::Center => 'text-center',
                                                   'right', 'end', Alignment::Right, Alignment::End => 'text-end',
                                                   default => 'text-start'
                                                 }
                                             ])
-                                            style="width: {{ $cell->getMaxWidth() ?? 'auto' }}"
+                                            style="width: {{ ($cell->getMaxWidth() instanceof Width ? $cell->getMaxWidth()->value : $cell->getMaxWidth()) ?? 'auto' }}"
                                         >
-                                            {{ $cell }}
+                                            {!! $cell->toSchemaHtml() !!}
                                         </td>
                                     @endif
                                 @endforeach
@@ -241,5 +241,6 @@
                 @endif
             </ul>
         @endif
+        {!! $getTableRepeaterReorderingDescription() !!}
     </div>
 </x-dynamic-component>

@@ -3,8 +3,8 @@
 namespace Awcodes\TableRepeater\Components\Concerns;
 
 use Closure;
-use Filament\Forms\Components\Actions\Action;
-use Filament\Support\Enums\ActionSize;
+use Filament\Actions\Action;
+use Filament\Support\Enums\Size;
 use Illuminate\Support\Arr;
 
 trait HasExtraActions
@@ -52,7 +52,7 @@ trait HasExtraActions
                 $this->cachedExtraActions[$action->getName()] = $this->prepareAction(
                     $action
                         ->defaultColor('gray')
-                        ->defaultSize(ActionSize::Small)
+                        ->defaultSize(Size::Small)
                         ->defaultView(Action::BUTTON_VIEW),
                 );
             }
