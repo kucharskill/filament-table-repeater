@@ -3,13 +3,13 @@
 use Awcodes\TableRepeater\Components\TableRepeater;
 use Awcodes\TableRepeater\Header;
 use Awcodes\TableRepeater\Tests\Fixtures\Livewire;
-use Filament\Forms\ComponentContainer;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Schema;
 use Filament\Support\Enums\Alignment;
 
 beforeEach(function () {
     $this->field = (new TableRepeater('table_repeater'))
-        ->container(ComponentContainer::make(Livewire::make()));
+        ->container(Schema::make(Livewire::make()));
 });
 
 it('has headers by default', function () {
